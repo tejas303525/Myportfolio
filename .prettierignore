@@ -1,4 +1,7 @@
-src/serviceWorker.js
+build
+.next
+node_modules
 package-lock.json
-src/assets/lottie
-
+src/assets
+src/data/signature.json
+public
