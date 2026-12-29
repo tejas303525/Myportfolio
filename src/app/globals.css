@@ -1,0 +1,190 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #efe4d2;
+  --band: #e2d2b8;
+  --ink: #2b1a10;
+  --soft: #5f4836;
+  --line: #cdb896;
+  --accent: #6f3b17;
+  --lit: #a15f2e;
+  --hot: #e9a23b;
+  --fill: #5c3219;
+  color-scheme: light;
+}
+.dark {
+  --bg: #21140c;
+  --band: #2f1e13;
+  --ink: #fbf4e9;
+  --soft: #d6c2ab;
+  --line: #523a29;
+  --accent: #e6bd90;
+  --lit: #d9a06b;
+  --hot: #e9a23b;
+  --fill: #8f5528;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-band: var(--band);
+  --color-ink: var(--ink);
+  --color-soft: var(--soft);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-lit: var(--lit);
+  --color-hot: var(--hot);
+  --color-fill: var(--fill);
+  --color-cocoa: #4a2917;
+  --color-caramel: #a8683a;
+  --color-sand: #dcc8a8;
+  --font-sans: "Montserrat Variable", Montserrat, sans-serif;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html {
+  scrollbar-color: var(--lit) var(--bg);
+}
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+p {
+  text-wrap: pretty;
+}
+::selection {
+  background: #5c3219;
+  color: #fff;
+}
+:focus-visible {
+  outline: 2px solid var(--lit);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+@layer components {
+  .wrap {
+    width: min(100% - 2.5rem, 78rem);
+    margin-inline: auto;
+  }
+  .h2 {
+    font-size: clamp(2.25rem, 5.2vw, 4rem);
+    line-height: 1.05;
+    letter-spacing: -0.035em;
+    font-weight: 600;
+    text-wrap: balance;
+  }
+  .h3 {
+    font-size: clamp(1.5rem, 2.6vw, 2.125rem);
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+    font-weight: 600;
+    text-wrap: balance;
+  }
+  .link {
+    font-weight: 500;
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, var(--lit) 55%, transparent);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.35em;
+    transition:
+      text-decoration-color 0.2s,
+      color 0.2s;
+  }
+  .link:hover {
+    color: var(--accent);
+    text-decoration-color: currentColor;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    min-height: 3.25rem;
+    padding-inline: 1.6rem;
+    border-radius: 0.5rem;
+    font-weight: 600;
+    background: var(--fill);
+    color: #fff;
+    transition: background-color 0.25s;
+  }
+  .btn:hover {
+    background: #8f5528;
+  }
+  .btn svg {
+    transition: transform 0.35s var(--ease-out);
+  }
+  .btn:hover svg {
+    transform: translate(3px, 0);
+  }
+  .btn-line {
+    background: transparent;
+    color: var(--ink);
+    box-shadow: inset 0 0 0 1.5px var(--line);
+  }
+  .btn-line:hover {
+    background: var(--band);
+    box-shadow: inset 0 0 0 1.5px var(--lit);
+  }
+}
+
+/* The signature writes itself: each letter is uncovered left to right, then a
+   small light keeps running along the ink. Static when motion is reduced. */
+.sig-light {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sig-ink {
+    animation: write var(--d) linear var(--t) backwards;
+  }
+  .sig-light {
+    stroke-dasharray: 5 95;
+    animation: run 9s linear calc(2.4s + var(--t)) infinite;
+  }
+  .sig[data-paused] .sig-light {
+    animation-play-state: paused;
+  }
+  .after-sig {
+    animation: settle 0.9s var(--ease-out) var(--t) backwards;
+  }
+}
+@keyframes write {
+  from {
+    clip-path: inset(-10% 112% -10% -5%);
+  }
+  to {
+    clip-path: inset(-10% -5% -10% -5%);
+  }
+}
+@keyframes run {
+  0% {
+    opacity: 0;
+    stroke-dashoffset: 100;
+  }
+  8%,
+  92% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes settle {
+  from {
+    opacity: 0;
+    filter: blur(8px);
+    transform: translateY(14px);
+  }
+}
