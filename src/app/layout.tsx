@@ -34,6 +34,8 @@ export const viewport: Viewport = {
   themeColor: [{color: "#efe4d2"}]
 };
 
+// Kept in <body>: Netlify adds a comment to <head>, and a script of ours there
+// then fails to hydrate, which makes React rebuild the page and lose the theme.
 // Runs before paint so the saved theme never flashes. Same storage key as the
 // previous version of the site, so returning visitors keep their choice.
 const theme = `try{document.documentElement.classList.toggle("dark",localStorage.getItem("isDark")==="true")}catch(e){}`;
@@ -41,10 +43,10 @@ const theme = `try{document.documentElement.classList.toggle("dark",localStorage
 export default function Layout({children}: {children: ReactNode}) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <head>
+      <body>
         <script dangerouslySetInnerHTML={{__html: theme}} />
-      </head>
-      <body>{children}</body>
+        {children}
+      </body>
     </html>
   );
 }
